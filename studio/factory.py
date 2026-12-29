@@ -4,9 +4,10 @@
   factory.py run [episode ...]   build everything that is missing or out of date; safe to stop and restart
   factory.py status              what stage each episode has reached
   factory.py next                rank the idea backlog using results in metrics.csv
+  factory.py verdict             what the results so far say to do
   factory.py check               script checks only, no Blender needed
 """
-import csv, fcntl, hashlib, json, math, os, shutil, subprocess, sys
+import collections, csv, fcntl, hashlib, json, math, os, shutil, statistics, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, EPS, READY = (os.path.join(HERE, d) for d in ("out", "episodes", "ready"))
@@ -178,8 +179,11 @@ def packet(ep, video):
     os.replace(tmp, os.path.join(READY, f"{ep['id']}.mp4"))  # last, so a video in ready/ is always complete
 
 
-def rank(backlog, rows, made=()):
-    """Best next ideas. Formats earn their place from real views; untested formats start at the average."""
+TRIALS, HIT = 3, 10_000  # videos per format before comparing them; views at 7 days that count as a hit
+
+
+def rank(backlog, rows, made=(), counts=None):
+    """Best next ideas. Each format gets TRIALS videos first (counts = videos made per format), then real views decide."""
     seen = {}
     for r in rows:
         seen.setdefault(r["format"], []).append(math.log10(1 + float(r["views"])))
@@ -189,7 +193,21 @@ def rank(backlog, rows, made=()):
     fmt = {k: (sum(v) + 2 * mean) / (len(v) + 2) for k, v in seen.items()}
     done = {r["episode"] for r in rows} | set(made)
     ideas = [dict(i, score=round(fmt.get(i["format"], mean) + 0.3 * i["buyer_value"], 2)) for i in backlog if i["id"] not in done]
-    return sorted(ideas, key=lambda i: -i["score"])
+    return sorted(ideas, key=lambda i: (min((counts or {}).get(i["format"], 0), TRIALS), -i["score"]))
+
+
+def verdict(rows):
+    """Rows hold each video's views at 7 days old, so every video is compared at the same age."""
+    by = {}
+    for r in rows:
+        by.setdefault(r["format"], []).append(float(r["views"]))
+    lines = [f"{k}: {len(v)} videos, median {statistics.median(v):,.0f} views" for k, v in sorted(by.items(), key=lambda x: -statistics.median(x[1]))]
+    if len(by) < 2 or min(map(len, by.values())) < TRIALS:
+        return lines + [f"Keep testing: compare formats once each has {TRIALS} results."]
+    if max(map(max, by.values())) < HIT:
+        return lines + [f"No video reached {HIT:,} views. Scout for a new format or niche before making more."]
+    best, worst = (f(by, key=lambda k: statistics.median(by[k])) for f in (max, min))
+    return lines + [f"Make two of every three videos {best}, and stop {worst}."]
 
 
 def metrics():
@@ -203,8 +221,12 @@ def metrics():
 def main(argv):
     cmd, names = (argv or ["status"])[0], argv[1:]
     if cmd == "next":
-        for i in rank(load(os.path.join(HERE, "backlog.json")), metrics(), [e["id"] for e in episodes()])[:5]:
+        for i in rank(load(os.path.join(HERE, "backlog.json")), metrics(), [e["id"] for e in episodes()],
+                      collections.Counter(e["format"] for e in episodes()))[:5]:
             print(f"{i['score']:5}  {i['title']}  [{i['format']}]  buyers: {i['buyers']}")
+        return 0
+    if cmd == "verdict":
+        print("\n".join(verdict(metrics())))
         return 0
     if cmd not in ("run", "status", "check"):
         print(__doc__)

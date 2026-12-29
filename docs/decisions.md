@@ -8,5 +8,7 @@
 - Launch prices are $60, $120 and $300, down from $150, $350 and $900, which were set from only two listings. Raise Standard to $200 after 5 good reviews, then $350.
 - Render at 540x960 and upscale: about 2 s a frame instead of 7-15 s, with little visible loss.
 - Uploads and outreach stay manual: YouTube may lock uploads from unaudited API projects to private (sources conflict), and bulk messages break platform rules.
-- Channel is Loose On Purpose; "Why It's Built" appears to be an existing channel. No handle or trademark check was done.
+- Channel is Cutaway Labs (@cutawaylabsai), the user's choice. It covers the whole format, unlike Loose On Purpose, which fitted one video. No trademark check was done.
+- Post Monday, Wednesday and Friday, 5 pm US Eastern. Three videos per format before comparing formats, on views at 7 days, by median.
+- If the listing doesn't sell, cut prices only when at least 100 people opened it. With fewer, the title and images are the problem.
 - Publish YouTube through vidIQ (free, 0 credits). This replaces the earlier plan to upload by hand.

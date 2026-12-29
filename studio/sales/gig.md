@@ -32,6 +32,10 @@ Fiverr keeps 20%, so you receive about $48, $96 and $240.
 
 **Raising them:** after 5 good reviews, Standard goes to $200. After 15, or once you turn work away, $350.
 
+**If nothing sells:** check 30 days after the listing goes live.
+- 100 or more people opened it and nobody ordered: cut to $45, $90 and $225. Check again after another 30 days, then go to $35, $70 and $175. Stop there: below that, an order isn't worth the messages and revisions.
+- Fewer than 100 opened it: price isn't the problem, because buyers haven't seen it. Change the title, tags and first image instead.
+
 ## Ask every buyer
 1. What does the product do that people don't notice?
 2. Photos from all sides, plus CAD, drawings or a patent if you have them.

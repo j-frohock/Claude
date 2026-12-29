@@ -13,6 +13,7 @@ episodes/*.json -> script gate -> voice -> 3D render -> sound + captions -> vide
 bash setup.sh                      # once: Blender, voice model
 .venv/bin/python factory.py run    # builds whatever is missing; stop and restart any time
 .venv/bin/python factory.py next   # what to make next, based on your results
+.venv/bin/python factory.py verdict # what the results say: keep testing, double down, or change
 ```
 A 27-second video took about 20 minutes to build on 4 CPU cores.
 
@@ -25,6 +26,9 @@ Finished videos land in `ready/` with a text file holding the title, description
 4. `factory.py run <id>`
 
 The gate refuses scripts without sources, scripts that copy an earlier video, and videos with black frames, frozen pictures, bad loudness or unreadable captions.
+
+## Schedule and testing
+See `growth.md`.
 
 ## Selling
 `sales/gig.md` is the listing and price list. `sales/outreach.md` is how to find the first buyers.

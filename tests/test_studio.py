@@ -62,6 +62,17 @@ def test_ranking_follows_results_but_not_one_lucky_video():
     assert [i["id"] for i in factory.rank(ideas, rows, made=["a"])] == ["b"]  # already produced, not yet published
 
 
+def test_every_format_gets_a_fair_trial_before_results_decide():
+    ideas = [{"id": "a", "format": "x", "buyer_value": 0}, {"id": "b", "format": "y", "buyer_value": 0}]
+    rows = [{"episode": "p", "format": "x", "views": 90_000}, {"episode": "q", "format": "y", "views": 50}]
+    assert factory.rank(ideas, rows, counts={"x": 2, "y": 1})[0]["id"] == "b"
+    assert factory.rank(ideas, rows, counts={"x": 3, "y": 3})[0]["id"] == "a"
+    many = lambda x, y: [{"format": f, "views": v} for f, v in [("x", x)] * 3 + [("y", y)] * 3]
+    assert "Keep testing" in factory.verdict([])[-1] and "Keep testing" in factory.verdict(many(9e4, 50)[:5])[-1]
+    assert "Scout" in factory.verdict(many(9_000, 50))[-1]
+    assert "two of every three videos x, and stop y" in factory.verdict(many(90_000, 50))[-1]
+
+
 def test_stage_reruns_only_when_inputs_change(tmp_path):
     s = factory.Stage(str(tmp_path), "render", factory.digest("one"))
     assert not s.fresh()
