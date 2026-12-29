@@ -1,7 +1,7 @@
 # Progress
 
 ## Now
-Stack installed. No product goal set yet.
+Stack installed. First niche search done: `docs/niches/2026-12-29.md`. Pick: everyday-object cutaway Shorts. No product goal set yet.
 
 ## Next
-Set the first goal in `omega/state.json` or run `/omega <goal>`.
+User decides whether to test the pick (script and storyboard video 1), or sets another goal with `/omega <goal>`.
