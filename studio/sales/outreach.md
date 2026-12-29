@@ -16,7 +16,7 @@ Send 10 personal messages a day by hand. Do not automate it: bulk messages break
 
 ## Follow-up, once, after 4 days
 > Hi [name], here is the first frame of that storyboard. [image]
-> If it's useful, the full 30-second video is $350. If not, no problem, and I won't message again.
+> If it's useful, the full 30-second video is $120. If not, no problem, and I won't message again.
 
 ## Rules
 - Mention something true and specific about their product, or don't send it.

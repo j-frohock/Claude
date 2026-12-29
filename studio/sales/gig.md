@@ -19,14 +19,18 @@ I use AI tools in my process, including the voiceover. If you prefer a human voi
 
 | | Starter | Standard | Launch pack |
 |---|---|---|---|
-| Price | $150 | $350 | $900 |
+| Price | $60 | $120 | $300 |
 | Length | 15 s | 30 s | three 30 s videos |
 | Voice, captions, sound | yes | yes | yes |
 | Storyboard first | yes | yes | yes |
 | Revision rounds | 1 | 2 | 2 each |
 | Delivery | 4 days | 6 days | 14 days |
 
-**Why these prices:** similar listings seen on 2026-12-29 ran $100-200 and $400-600. Start here to earn reviews, and raise Standard to $500 after five good ones.
+**Why these prices:** these are launch prices to win the first reviews. Closest listings seen on 2026-12-29: a 30-second assembly animation at $100 (fiverr.com/josepheman2), exploded-view gigs at $120 (parthmothrills, musadanimator) and $250 (mdsanaullah), and an established seller with 64 reviews at $650 for 30 seconds (renvyrere).
+
+Fiverr keeps 20%, so you receive about $48, $96 and $240.
+
+**Raising them:** after 5 good reviews, Standard goes to $200. After 15, or once you turn work away, $350.
 
 ## Ask every buyer
 1. What does the product do that people don't notice?

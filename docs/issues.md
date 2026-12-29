@@ -5,3 +5,5 @@
 - Nobody has listened to the narration. QA measures loudness, not pronunciation or delivery.
 - Video QA cannot see composition faults, such as captions covering the subject. Check a contact sheet by eye.
 - Fact sources were read as search snippets, not full pages. The tape hook's "exactly its own thickness" is the design intent; some guides say "about".
+- The paid offer is untested on a real product. Make one from photos before opening the Fiverr listing.
+- The channel name is undecided. "The Hidden Part" is proposed; the art in `studio/brand/` still says Loose On Purpose.
