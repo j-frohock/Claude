@@ -6,7 +6,7 @@ That wobbly metal hook isn't worn out. It slides by exactly its own thickness, s
 
 A bent hook or badly worn rivets are different: those do throw your readings off.
 
-I model and animate these from scratch in 3D.
+Modelled and animated from scratch in 3D with AI help. The voice is AI.
 
 TAGS
 how things work, tape measure, tools, engineering, 3d animation

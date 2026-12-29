@@ -6,7 +6,7 @@ The dark pattern in a microwave door is a metal sheet full of holes. The holes a
 
 The wave and light sizes in the animation are not to scale.
 
-I model and animate these from scratch in 3D.
+Modelled and animated from scratch in 3D with AI help. The voice is AI.
 
 TAGS
 how things work, microwave, physics, science, 3d animation

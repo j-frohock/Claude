@@ -7,5 +7,6 @@
 - Fact sources were read as search snippets, not full pages. The tape hook's "exactly its own thickness" is the design intent; some guides say "about".
 - The paid offer is untested on a real product. Make one from photos before opening the Fiverr listing.
 - A different YouTube channel is called Cutaway Studio (about 17,000 subscribers, seen in search results). The names could be confused.
-- vidIQ keeps returning the same connection link for a while, even after the user reports it expired. app.vidiq.com is the fallback.
+- vidIQ keeps returning the same connection link for a while, even after the user reports it expired. app.vidiq.com is the fallback. After the user's first attempt on 2026-12-29 vidIQ issued a new link but listed no channel.
+- vidIQ cannot change a channel's picture, banner or bio. The user does that in YouTube Studio.
 - Fiverr views and orders are not visible from here. The user has to report them for the price rule to work.
