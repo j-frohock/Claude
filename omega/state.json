@@ -1,0 +1,6 @@
+{
+  "goal": "",
+  "done_when": "bash omega/gate.sh exits 0",
+  "tasks": [],
+  "questions": []
+}

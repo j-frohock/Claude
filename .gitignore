@@ -1,0 +1,9 @@
+omega/runs/
+omega/STOP
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+.playwright-mcp/
+__pycache__/
+node_modules/

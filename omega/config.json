@@ -1,0 +1,23 @@
+{
+  "model": "opus",
+  "effort": "xhigh",
+  "max_iterations": 24,
+  "max_hours": 10,
+  "iteration_timeout_minutes": 45,
+  "max_usd_per_iteration": 3,
+  "max_usd_total": 20,
+  "max_consecutive_failures": 3,
+  "allowed_tools": [
+    "Read", "Edit", "Write", "Glob", "Grep", "Agent", "Skill",
+    "Bash(git status *)", "Bash(git diff *)", "Bash(git log *)",
+    "Bash(bash omega/gate.sh)",
+    "Bash(npm test *)", "Bash(npm run *)", "Bash(node --test *)",
+    "Bash(pytest *)", "Bash(python3 -m pytest *)", "Bash(python3 -m unittest *)",
+    "Bash(go test *)", "Bash(cargo test *)"
+  ],
+  "disallowed_tools": [
+    "Bash(git push *)", "Bash(git reset *)", "Bash(git commit *)",
+    "Bash(git checkout *)", "Bash(git switch *)", "Bash(git clean *)",
+    "Bash(sudo *)", "Bash(rm -rf *)"
+  ]
+}

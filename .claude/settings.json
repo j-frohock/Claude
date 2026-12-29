@@ -1,0 +1,37 @@
+{
+  "model": "opus",
+  "effortLevel": "xhigh",
+  "env": {
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "40"
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git reset --hard *)",
+      "Bash(sudo *)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "impeccable": {
+      "source": { "source": "github", "repo": "pbakaus/impeccable", "ref": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad" }
+    },
+    "claudex-loop": {
+      "source": { "source": "github", "repo": "chaseai-yt/council", "ref": "e254e9cb8c26b9974e1a835d37f5a91e75939c36" }
+    },
+    "hyperframes": {
+      "source": { "source": "github", "repo": "heygen-com/hyperframes", "ref": "b0820bb11551c91e102603b8a274000cb74913da" }
+    },
+    "last30days-skill": {
+      "source": { "source": "github", "repo": "mvanhorn/last30days-skill", "ref": "9e8da8e096b8c15d1e93406d649b7ca80a78f94c" }
+    }
+  },
+  "enabledPlugins": {
+    "impeccable@impeccable": true,
+    "claudex-loop@claudex-loop": true,
+    "hyperframes@hyperframes": true,
+    "last30days@last30days-skill": true
+  }
+}
