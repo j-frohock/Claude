@@ -1,7 +1,7 @@
 # Channel setup
 
 **Name:** Cutaway Labs
-**Handle:** @cutawaylabsai
+**Handle:** @cutawaylabs-ai
 **Picture:** avatar.png  **Banner:** banner.png
 
 **Bio:**
