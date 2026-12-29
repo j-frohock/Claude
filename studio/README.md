@@ -14,7 +14,7 @@ bash setup.sh                      # once: Blender, voice model
 .venv/bin/python factory.py run    # builds whatever is missing; stop and restart any time
 .venv/bin/python factory.py next   # what to make next, based on your results
 ```
-A 25-second video took about 25-30 minutes to render on 4 CPU cores.
+A 27-second video took about 20 minutes to build on 4 CPU cores.
 
 Finished videos land in `ready/` with a text file holding the title, description, tags and sources.
 

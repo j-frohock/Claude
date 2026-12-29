@@ -72,7 +72,10 @@ def test_stage_reruns_only_when_inputs_change(tmp_path):
 @pytest.fixture
 def studio(tmp_path, monkeypatch):
     """A factory whose renderer writes one small file per frame, and whose export and video gate are stubs."""
-    pytest.importorskip("soundfile")
+    if "soundfile" not in sys.modules:  # plain numpy files stand in for WAVs where the audio library is missing
+        import types
+        monkeypatch.setitem(sys.modules, "soundfile", types.SimpleNamespace(
+            write=lambda p, a, sr: np.save(open(p, "wb"), a), read=lambda p: (np.load(open(p, "rb")), 24000)))
     for name in ("OUT", "READY"):
         monkeypatch.setattr(factory, name, str(tmp_path / name))
     calls = {"render": 0, "limit": None, "empty": None}

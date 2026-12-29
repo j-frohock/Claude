@@ -21,7 +21,7 @@ video{display:block;width:100%;aspect-ratio:9/16;background:var(--deep);border-r
 .b{display:inline-block;min-height:48px;padding:12px 22px;border:0;border-radius:8px;background:var(--tape);color:#12202b;font:800 17px/24px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
 .b:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ff7a1f;outline-offset:2px}
 .two,.three{display:grid;gap:clamp(18px,3vw,36px);margin-top:26px}
-.two{grid-template-columns:repeat(2,minmax(0,300px))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,300px));align-items:start;margin-top:0}.two>:first-child{align-self:center}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .two p{margin-top:12px}
 .work{background:var(--deep);color:#fff}
 .price{border-top:4px solid var(--ink);padding-top:16px}.price b{display:block;font-size:46px;line-height:1.1;font-stretch:80%}
@@ -29,12 +29,12 @@ video{display:block;width:100%;aspect-ratio:9/16;background:var(--deep);border-r
 ol{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .ask{background:var(--tape);color:#12202b;color-scheme:light}
 form{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-top:24px}
-label{display:grid;gap:6px;font-weight:700}.w{grid-column:1/-1}
+[hidden]{display:none!important}label{display:grid;gap:6px;font-weight:700}.w{grid-column:1/-1}
 input,textarea,select{font:500 16px/1.4 Archivo,Arial,sans-serif;padding:11px 12px;min-height:46px;border:2px solid #12202b;border-radius:8px;background:#fff;color:#12202b;width:100%}
 .ask .b{background:#12202b;color:#fff}
 #said{margin-left:14px;font-weight:700}
 .note{margin-top:22px;font-size:15px}
-@media(max-width:760px){.hero,.three,form{grid-template-columns:1fr}.hero video{max-width:300px;margin:auto}ol{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hero,.three,form{grid-template-columns:1fr}.hero video{max-width:300px;margin:auto}ol{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr 1fr}.two>:first-child{grid-column:1/-1}}
 </style></head><body>
 <header class="band top"><div class="in hero"><div>
 <h1>Show what your product does on the inside</h1>
@@ -43,10 +43,10 @@ input,textarea,select{font:500 16px/1.4 Archivo,Arial,sans-serif;padding:11px 12
 <video controls playsinline preload="metadata" poster="tape_hook.jpg" src="tape_hook.mp4" aria-label="Sample: why a tape measure hook is loose"></video>
 </div></header>
 <div class="rule" aria-hidden="true"></div>
-<section class="band work"><div class="in"><h2>Two more, made the same way</h2><div class="two">
+<section class="band work"><div class="in"><div class="two"><div><h2>Two more, made the same way</h2><p>Each one answers a single question, in under 30 seconds, and still makes sense with the sound off.</p><p class="note">These are self-made samples, not client work.</p></div>
 <div><video controls playsinline preload="metadata" poster="spray_ball.jpg" src="spray_ball.mp4" aria-label="Sample: the ball inside a spray paint can"></video><p>What the ball in a spray can is for</p></div>
 <div><video controls playsinline preload="metadata" poster="microwave_mesh.jpg" src="microwave_mesh.mp4" aria-label="Sample: why microwaves stay inside the oven"></video><p>Why light gets out of a microwave but the waves don't</p></div>
-</div><p class="note">These are self-made samples, not client work.</p></div></section>
+</div></div></section>
 <section class="band"><div class="in"><h2>Fixed prices, storyboard first</h2><div class="three">
 <div class="price"><h3>Starter</h3><b>$150</b><p>One 15-second video. One round of changes. Delivered in 4 days.</p></div>
 <div class="price"><h3>Standard</h3><b>$350</b><p>One 30-second video. Two rounds of changes. Delivered in 6 days.</p></div>
@@ -65,12 +65,13 @@ input,textarea,select{font:500 16px/1.4 Archivo,Arial,sans-serif;padding:11px 12
 <label>Where will the video run?<input id="where" placeholder="Product page and Instagram"></label>
 <label>When do you need it?<input id="when" placeholder="Before 1 March"></label>
 <div class="w"><button class="b">Copy brief</button><span id="said" role="status"></span></div>
+<label class="w" id="outbox" hidden>Your brief<textarea id="out-text" rows="6" readonly></textarea></label>
 </form></div></section>
 <script>{
 const g=i=>document.getElementById(i);
 g('f').addEventListener('submit',async e=>{e.preventDefault();
 const t=[['Product','product'],['Package','pack'],['What people don\'t notice','hidden_part'],['Where it will run','where'],['Needed by','when']].map(([a,i])=>a+': '+(g(i).value.trim()||'not sure yet')).join('\n');
-try{await navigator.clipboard.writeText(t);g('said').textContent='Copied. Paste it into your reply.'}catch{g('said').textContent='Copying was blocked. Select the text and copy it by hand.'}});
+try{await navigator.clipboard.writeText(t);g('said').textContent='Copied. Paste it into your reply.'}catch{g('outbox').hidden=false;g('out-text').value=t;g('out-text').select();g('said').textContent='Copy the text below.'}});
 for(const v of document.querySelectorAll('video'))v.addEventListener('play',()=>{for(const o of document.querySelectorAll('video'))if(o!==v)o.pause()});
 }</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

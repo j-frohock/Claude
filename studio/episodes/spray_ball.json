@@ -12,6 +12,7 @@
     "3d animation"
   ],
   "format": "inside-look",
+  "caption_y": 1545,
   "beats": [
     {"id": "hook", "say": "There's a loose ball inside your spray paint. And without it, the can wouldn't work properly.", "label": "WHAT'S RATTLING?"},
     {"id": "settle", "say": "Paint is solid pigment floating in liquid. Leave the can standing, and the pigment sinks.", "label": "PIGMENT SINKS"},

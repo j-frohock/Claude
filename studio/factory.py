@@ -148,7 +148,7 @@ def _build(ep, others, speak):
             return [f"rendered {have} of {want} frames"]
         s2.done()
 
-    s3 = Stage(d, "compose", digest(s1.key, s2.key, json.dumps(ep.get("sfx", [])), here("compose.py")), ["final.mp4"])
+    s3 = Stage(d, "compose", digest(s1.key, s2.key, json.dumps([ep.get("sfx", []), ep.get("caption_y")]), here("compose.py")), ["final.mp4"])
     if not s3.fresh():
         s3.clear()
         import soundfile, compose
@@ -156,7 +156,7 @@ def _build(ep, others, speak):
         v, sr = soundfile.read(p("voice.wav"))
         soundfile.write(p("mix.wav"), compose.mix(ep, tl, v, sr), compose.SR)
         with open(p("captions.ass"), "w") as f:
-            f.write(compose.ass(tl))
+            f.write(compose.ass(tl, ep.get("caption_y", 1370)))
         compose.mux(p("frames"), p("mix.wav"), p("captions.ass"), p("final.mp4"), tl["fps"])
         s3.done()
 

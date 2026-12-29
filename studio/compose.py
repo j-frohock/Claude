@@ -69,7 +69,7 @@ def ts(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-def ass(tl):
+def ass(tl, y=1370):
     """Word-group captions above the Shorts buttons, one headline per beat at the top."""
     head = """[Script Info]
 PlayResX: 1080
@@ -86,7 +86,7 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
     caps = tl["captions"]
     for i, c in enumerate(caps):
         end = min(caps[i + 1]["start"], c["end"] + 0.25) if i + 1 < len(caps) else c["end"] + 0.2
-        out.append(f"Dialogue: 1,{ts(c['start'])},{ts(end)},Cap,,0,0,0,,{{\\pos(520,1370)\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{c['text']}\n")
+        out.append(f"Dialogue: 1,{ts(c['start'])},{ts(end)},Cap,,0,0,0,,{{\\pos(520,{y})\\fscx88\\fscy88\\t(0,90,\\fscx100\\fscy100)}}{c['text']}\n")
     for b in tl["beats"]:
         if b["label"]:
             out.append(f"Dialogue: 0,{ts(b['start'])},{ts(b['end'])},Head,,0,0,0,,{{\\fad(120,0)}}{b['label']}\n")
@@ -96,5 +96,5 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 def mux(frames, wav, subs, out, fps):
     vf = (f"scale=1080:1920:flags=lanczos,unsharp=5:5:0.5,vignette=PI/5.5,ass={subs},format=yuv420p")
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", str(fps), "-i", f"{frames}/%05d.jpg", "-i", wav,
-                    "-vf", vf, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+                    "-vf", vf, "-af", "acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
                     "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], check=True)

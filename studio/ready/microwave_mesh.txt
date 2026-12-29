@@ -1,0 +1,18 @@
+TITLE
+You can see in. So why can't microwaves get out?
+
+DESCRIPTION
+The dark pattern in a microwave door is a metal sheet full of holes. The holes are tiny next to a 12 cm microwave, but huge next to a light wave.
+
+The wave and light sizes in the animation are not to scale.
+
+I model and animate these from scratch in 3D.
+
+TAGS
+how things work, microwave, physics, science, 3d animation
+
+SOURCES (for your own check, and for replying to comments)
+- Ovens run at 2.45 GHz; wavelength = c / f = 299792458 / 2.45e9 = 12.2 cm: calculation
+- Mesh holes are about 1-2 mm and far smaller than the wavelength, so little energy passes; leakage is small but not zero: https://help.na.panasonic.com/?p=410913
+- Visible light is 400-700 nm, so a 1.5 mm hole is roughly 2000-4000 wavelengths wide: calculation
+- Measured leakage is small, on average about 1% of the legal limit (a share of the limit, not of the oven's energy): https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html

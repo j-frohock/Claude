@@ -1,0 +1,17 @@
+TITLE
+There's a ball inside your spray paint. Here's its job
+
+DESCRIPTION
+That rattle is a mixing ball. Pigment settles while the can sits, and the ball breaks it up and stirs it back in. Many labels time the shaking from the first rattle. How long varies by brand, often one to three minutes, so check your can.
+
+If the ball never rattles, don't hit the can. Contact the maker.
+
+I model and animate these from scratch in 3D.
+
+TAGS
+how things work, spray paint, diy, engineering, 3d animation
+
+SOURCES (for your own check, and for replying to comments)
+- Labels say shake for one minute after the mixing ball begins to rattle; do not strike a silent can: https://www.rustoleum.com/-/media/62B23AFC49DB443BA48EBFA75837E0F0.ashx
+- Shake time differs by brand: Krylon says two minutes once the ball is audible: https://krylon.ca/how-to/faqs
+- Mixing prevents larger particles being sprayed through the nozzle: https://www.homedepot.com/p/reviews/Varathane-11-25-oz-Clear-Semi-Gloss-Water-Based-Interior-Polyurethane-Spray-Paint-200181/100131610/5
