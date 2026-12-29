@@ -59,6 +59,7 @@ def test_ranking_follows_results_but_not_one_lucky_video():
     lucky = factory.rank(ideas, [{"episode": "p", "format": "y", "views": 1_000_000}] + rows[:3])
     assert abs(lucky[0]["score"] - lucky[1]["score"]) < 1
     assert factory.rank([dict(ideas[0], id="p0")], rows) == []
+    assert [i["id"] for i in factory.rank(ideas, rows, made=["a"])] == ["b"]  # already produced, not yet published
 
 
 def test_stage_reruns_only_when_inputs_change(tmp_path):

@@ -7,3 +7,5 @@
 - Sell the format as paid product clips first, ad revenue second: one $350 clip equals roughly 0.8-2.3 million Shorts views at $0.15-0.45 RPM, and needs no audience.
 - Render at 540x960 and upscale: about 2 s a frame instead of 7-15 s, with little visible loss.
 - Uploads and outreach stay manual: YouTube may lock uploads from unaudited API projects to private (sources conflict), and bulk messages break platform rules.
+- Channel is Loose On Purpose; "Why It's Built" appears to be an existing channel. No handle or trademark check was done.
+- Publish YouTube through vidIQ (free, 0 credits). This replaces the earlier plan to upload by hand.

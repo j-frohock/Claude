@@ -178,7 +178,7 @@ def packet(ep, video):
     os.replace(tmp, os.path.join(READY, f"{ep['id']}.mp4"))  # last, so a video in ready/ is always complete
 
 
-def rank(backlog, rows):
+def rank(backlog, rows, made=()):
     """Best next ideas. Formats earn their place from real views; untested formats start at the average."""
     seen = {}
     for r in rows:
@@ -187,7 +187,7 @@ def rank(backlog, rows):
     mean = sum(every) / len(every) if every else 0.0
     # shrink small samples towards the mean so one lucky video cannot steer the channel
     fmt = {k: (sum(v) + 2 * mean) / (len(v) + 2) for k, v in seen.items()}
-    done = {r["episode"] for r in rows}
+    done = {r["episode"] for r in rows} | set(made)
     ideas = [dict(i, score=round(fmt.get(i["format"], mean) + 0.3 * i["buyer_value"], 2)) for i in backlog if i["id"] not in done]
     return sorted(ideas, key=lambda i: -i["score"])
 
@@ -203,7 +203,7 @@ def metrics():
 def main(argv):
     cmd, names = (argv or ["status"])[0], argv[1:]
     if cmd == "next":
-        for i in rank(load(os.path.join(HERE, "backlog.json")), metrics())[:5]:
+        for i in rank(load(os.path.join(HERE, "backlog.json")), metrics(), [e["id"] for e in episodes()])[:5]:
             print(f"{i['score']:5}  {i['title']}  [{i['format']}]  buyers: {i['buyers']}")
         return 0
     if cmd not in ("run", "status", "check"):
