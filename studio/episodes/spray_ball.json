@@ -1,0 +1,35 @@
+{
+  "id": "spray_ball",
+  "scene": "spray_ball",
+  "voice": "am_michael",
+  "title": "There's a ball inside your spray paint. Here's its job",
+  "description": "That rattle is a mixing ball. Pigment settles while the can sits, and the ball breaks it up and stirs it back in. Many labels time the shaking from the first rattle. How long varies by brand, often one to three minutes, so check your can.\n\nIf the ball never rattles, don't hit the can. Contact the maker.\n\nI model and animate these from scratch in 3D.",
+  "tags": [
+    "how things work",
+    "spray paint",
+    "diy",
+    "engineering",
+    "3d animation"
+  ],
+  "format": "inside-look",
+  "beats": [
+    {"id": "hook", "say": "There's a loose ball inside your spray paint. And without it, the can wouldn't work properly.", "label": "WHAT'S RATTLING?"},
+    {"id": "settle", "say": "Paint is solid pigment floating in liquid. Leave the can standing, and the pigment sinks.", "label": "PIGMENT SINKS"},
+    {"id": "bad", "say": "Spray it like that, and bigger clumps can reach the nozzle.", "label": "BADLY MIXED"},
+    {"id": "mix", "say": "But shake it, and the ball smashes through that layer, and stirs the color back in.", "label": "BALL = MIXER"},
+    {"id": "minute", "say": "And on many cans, the label says to time your shaking from the first rattle. Not from when you pick it up.", "label": "TIME IT FROM THE RATTLE"},
+    {"id": "end", "say": "No rattle? The ball may be stuck. Don't hit the can. Check the label.", "label": "NO RATTLE? DON'T HIT IT"}
+  ],
+  "sfx": [
+    {"beat": "hook", "at": 0, "kind": "rattle", "times": 16, "every": 0.27},
+    {"beat": "settle", "at": 0.2, "kind": "whoosh", "times": 1, "gain": 1},
+    {"beat": "bad", "at": 0.4, "kind": "whoosh", "times": 3, "every": 0.45},
+    {"beat": "mix", "at": 0.2, "kind": "rattle", "times": 14, "every": 0.27},
+    {"beat": "minute", "at": 0, "kind": "rattle", "times": 20, "every": 0.27}
+  ],
+  "facts": [
+    {"claim": "Labels say shake for one minute after the mixing ball begins to rattle; do not strike a silent can", "source": "https://www.rustoleum.com/-/media/62B23AFC49DB443BA48EBFA75837E0F0.ashx"},
+    {"claim": "Shake time differs by brand: Krylon says two minutes once the ball is audible", "source": "https://krylon.ca/how-to/faqs"},
+    {"claim": "Mixing prevents larger particles being sprayed through the nozzle", "source": "https://www.homedepot.com/p/reviews/Varathane-11-25-oz-Clear-Semi-Gloss-Water-Based-Interior-Polyurethane-Spray-Paint-200181/100131610/5"}
+  ]
+}

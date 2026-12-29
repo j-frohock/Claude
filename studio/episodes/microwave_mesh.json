@@ -1,0 +1,37 @@
+{
+  "id": "microwave_mesh",
+  "scene": "microwave_mesh",
+  "voice": "am_michael",
+  "title": "You can see in. So why can't microwaves get out?",
+  "description": "The dark pattern in a microwave door is a metal sheet full of holes. The holes are tiny next to a 12 cm microwave, but huge next to a light wave.\n\nThe wave and light sizes in the animation are not to scale.\n\nI model and animate these from scratch in 3D.",
+  "tags": [
+    "how things work",
+    "microwave",
+    "physics",
+    "science",
+    "3d animation"
+  ],
+  "format": "question",
+  "beats": [
+    {"id": "hook", "say": "You can see into a microwave. So why can't the microwaves get out?", "label": "YOU CAN SEE IN..."},
+    {"id": "mesh", "say": "Look closely at the door. That dark pattern is a metal sheet, full of tiny holes.", "label": "METAL, FULL OF HOLES"},
+    {"id": "wave", "say": "A microwave in there is about twelve centimeters long. The holes are only a millimeter or two.", "label": "12 CM WAVE vs 1-2 MM HOLE"},
+    {"id": "bounce", "say": "To a wave that big, the sheet is almost solid metal. So it bounces back.", "label": "BOUNCES BACK"},
+    {"id": "light", "say": "But light waves are thousands of times smaller than the holes. They go straight through.", "label": "LIGHT FITS THROUGH"},
+    {"id": "end", "say": "So you get to watch your dinner, while almost all the energy stays in with it.", "label": "LIGHT OUT, HEAT IN"}
+  ],
+  "sfx": [
+    {"beat": "mesh", "at": 0.2, "kind": "whoosh", "times": 1, "gain": 1},
+    {"beat": "wave", "at": 0, "kind": "whoosh", "times": 1, "gain": 1},
+    {"beat": "bounce", "at": 0.35, "kind": "thud", "times": 1, "gain": 1.3},
+    {"beat": "light", "at": 0.2, "kind": "pop", "times": 5, "every": 0.15},
+    {"beat": "end", "at": 0, "kind": "whoosh", "times": 1, "gain": 1},
+    {"beat": "end", "at": 3.2, "kind": "pop", "times": 1, "gain": 1}
+  ],
+  "facts": [
+    {"claim": "Ovens run at 2.45 GHz; wavelength = c / f = 299792458 / 2.45e9 = 12.2 cm", "source": "calculation"},
+    {"claim": "Mesh holes are about 1-2 mm and far smaller than the wavelength, so little energy passes; leakage is small but not zero", "source": "https://help.na.panasonic.com/?p=410913"},
+    {"claim": "Visible light is 400-700 nm, so a 1.5 mm hole is roughly 2000-4000 wavelengths wide", "source": "calculation"},
+    {"claim": "Measured leakage is small, on average about 1% of the legal limit (a share of the limit, not of the oven's energy)", "source": "https://www.bfs.de/EN/topics/emf/hff/sources/microwave/microwave.html"}
+  ]
+}

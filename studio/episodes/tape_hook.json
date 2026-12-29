@@ -1,0 +1,39 @@
+{
+  "id": "tape_hook",
+  "scene": "tape_hook",
+  "voice": "am_michael",
+  "title": "Your tape measure's hook is loose on purpose",
+  "description": "That wobbly metal hook isn't worn out. It slides by exactly its own thickness, so pushing against a wall and hooking over a board both start from the same zero.\n\nA bent hook or badly worn rivets are different: those do throw your readings off.\n\nI model and animate these from scratch in 3D.",
+  "tags": [
+    "how things work",
+    "tape measure",
+    "tools",
+    "engineering",
+    "3d animation"
+  ],
+  "format": "hidden-reason",
+  "beats": [
+    {"id": "hook", "say": "The hook on your tape measure is loose. And it's supposed to be.", "label": "LOOSE ON PURPOSE"},
+    {"id": "wall", "say": "Push it against a wall, and the hook slides in. Now zero is its outside face.", "label": "PUSH: SLIDES IN"},
+    {"id": "board", "say": "Pull it over a board, and it slides out. Now zero is its inside face.", "label": "PULL: SLIDES OUT"},
+    {"id": "size", "say": "It moves by exactly its own thickness. Usually about a sixteenth of an inch.", "label": "ABOUT 1/16 INCH"},
+    {"id": "fixed", "say": "Lock it in place, and one of those two measurements would always be wrong.", "label": "FIXED = WRONG"},
+    {"id": "end", "say": "So don't tighten it. That wobble is what makes it accurate.", "label": "THE WOBBLE IS THE ACCURACY"}
+  ],
+  "sfx": [
+    {"beat": "hook", "at": 0.1, "kind": "click", "times": 6, "every": 0.35},
+    {"beat": "wall", "at": 0.0, "kind": "whoosh", "times": 1, "gain": 1},
+    {"beat": "wall", "at": 0.85, "kind": "thud", "times": 1, "gain": 1},
+    {"beat": "board", "at": 0, "kind": "whoosh", "times": 1, "gain": 1},
+    {"beat": "board", "at": 1.15, "kind": "click", "times": 1, "gain": 1.6},
+    {"beat": "size", "at": 0.3, "kind": "pop", "times": 1, "gain": 1},
+    {"beat": "size", "at": 1.1, "kind": "pop", "times": 1, "gain": 1},
+    {"beat": "fixed", "at": 0.3, "kind": "buzz", "times": 1, "gain": 1.2},
+    {"beat": "end", "at": 0.1, "kind": "click", "times": 8, "every": 0.35}
+  ],
+  "facts": [
+    {"claim": "The hook slides so inside and outside measurements share one zero", "source": "https://www.protoolreviews.com/why-does-a-tape-measure-hook-move-ask-ptr/"},
+    {"claim": "The first inch is short by about 1/16 inch, the hook's thickness", "source": "https://www.mentalfloss.com/culture/design/why-are-ends-of-measuring-tapes-loose"},
+    {"claim": "Patented as a true zero hook", "source": "https://patents.google.com/patent/US4466194A/en"}
+  ]
+}

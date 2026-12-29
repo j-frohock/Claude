@@ -1,0 +1,14 @@
+[
+ {"id": "seatbelt_lock", "title": "Why your seatbelt only locks when you yank it", "format": "hidden-reason", "buyers": "car accessory and safety brands", "buyer_value": 2},
+ {"id": "gas_nozzle", "title": "How the gas pump knows your tank is full", "format": "question", "buyers": "valve and pump makers", "buyer_value": 2},
+ {"id": "zipper", "title": "What the slider in a zipper actually does", "format": "inside-look", "buyers": "bag and apparel brands", "buyer_value": 2},
+ {"id": "click_pen", "title": "How a click pen remembers if it's open", "format": "inside-look", "buyers": "stationery brands", "buyer_value": 1},
+ {"id": "pump_bottle", "title": "Why the first pump of soap gives you nothing", "format": "hidden-reason", "buyers": "cosmetics and packaging brands", "buyer_value": 3},
+ {"id": "toilet_fill", "title": "How your toilet knows when to stop filling", "format": "question", "buyers": "plumbing parts brands", "buyer_value": 3},
+ {"id": "pin_lock", "title": "What a key is really doing inside a lock", "format": "inside-look", "buyers": "lock and security brands", "buyer_value": 3},
+ {"id": "ratchet", "title": "Why a ratchet only turns one way", "format": "inside-look", "buyers": "tool brands", "buyer_value": 3},
+ {"id": "thermos", "title": "The best part of a thermos is nothing at all", "format": "hidden-reason", "buyers": "drinkware brands", "buyer_value": 3},
+ {"id": "pen_cap", "title": "Why pen caps have a hole in the top", "format": "hidden-reason", "buyers": "stationery brands", "buyer_value": 1},
+ {"id": "level", "title": "Why the bubble always goes to the high side", "format": "question", "buyers": "tool brands", "buyer_value": 2},
+ {"id": "carabiner", "title": "What stops a carabiner opening under load?", "format": "question", "buyers": "outdoor gear brands", "buyer_value": 2}
+]
