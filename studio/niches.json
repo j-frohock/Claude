@@ -1,0 +1,6 @@
+[
+ {"id": "everyday-objects", "name": "Everyday objects cut open", "status": "active", "formats": ["hidden-reason", "inside-look", "question"], "evidence": "docs/niches/2026-12-29.md"},
+ {"id": "machines-cut-open", "name": "Big machines cut open: engines, cranes, aircraft, tunnel borers", "status": "backup", "formats": ["hidden-reason", "inside-look", "question"], "evidence": "docs/niches/2026-12-30.md"},
+ {"id": "built-step-by-step", "name": "Start simple, fix one problem at a time until it's the real thing", "status": "backup", "formats": ["simple-to-real", "how-was-it-built", "why-this-shape"], "evidence": "docs/niches/2026-12-30.md"},
+ {"id": "inside-the-body", "name": "Inside the human body", "status": "needs-own-channel", "formats": ["hidden-reason", "inside-look", "question"], "evidence": "docs/niches/2026-12-30.md"}
+]

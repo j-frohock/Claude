@@ -3,16 +3,17 @@
 
   factory.py run [episode ...]   build everything that is missing or out of date; safe to stop and restart
   factory.py status              what stage each episode has reached
-  factory.py next                rank the idea backlog using results in metrics.csv
-  factory.py verdict             what the results so far say to do
+  factory.py next                the next three videos, chosen from the results (see monitor.py)
   factory.py check               script checks only, no Blender needed
 """
-import collections, csv, fcntl, hashlib, json, math, os, shutil, statistics, subprocess, sys
+import collections, fcntl, hashlib, json, math, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT, EPS, READY = (os.path.join(HERE, d) for d in ("out", "episodes", "ready"))
 sys.path.insert(0, HERE)
-import qa
+import monitor, qa
+
+FIRST_NICHE = "everyday-objects"  # episodes and ideas without a niche belong here
 
 
 def load(path):
@@ -179,11 +180,8 @@ def packet(ep, video):
     os.replace(tmp, os.path.join(READY, f"{ep['id']}.mp4"))  # last, so a video in ready/ is always complete
 
 
-TRIALS, HIT = 3, 10_000  # videos per format before comparing them; views at 7 days that count as a hit
-
-
-def rank(backlog, rows, made=(), counts=None):
-    """Best next ideas. Each format gets TRIALS videos first (counts = videos made per format), then real views decide."""
+def rank(backlog, rows, made=()):
+    """Best ideas first. Formats earn their place from real views; untested formats start at the average."""
     seen = {}
     for r in rows:
         seen.setdefault(r["format"], []).append(math.log10(1 + float(r["views"])))
@@ -193,40 +191,37 @@ def rank(backlog, rows, made=(), counts=None):
     fmt = {k: (sum(v) + 2 * mean) / (len(v) + 2) for k, v in seen.items()}
     done = {r["episode"] for r in rows} | set(made)
     ideas = [dict(i, score=round(fmt.get(i["format"], mean) + 0.3 * i["buyer_value"], 2)) for i in backlog if i["id"] not in done]
-    return sorted(ideas, key=lambda i: (min((counts or {}).get(i["format"], 0), TRIALS), -i["score"]))
+    return sorted(ideas, key=lambda i: -i["score"])
 
 
-def verdict(rows):
-    """Rows hold each video's views at 7 days old, so every video is compared at the same age."""
-    by = {}
-    for r in rows:
-        by.setdefault(r["format"], []).append(float(r["views"]))
-    lines = [f"{k}: {len(v)} videos, median {statistics.median(v):,.0f} views" for k, v in sorted(by.items(), key=lambda x: -statistics.median(x[1]))]
-    if len(by) < 2 or min(map(len, by.values())) < TRIALS:
-        return lines + [f"Keep testing: compare formats once each has {TRIALS} results."]
-    if max(map(max, by.values())) < HIT:
-        return lines + [f"No video reached {HIT:,} views. Scout for a new format or niche before making more."]
-    best, worst = (f(by, key=lambda k: statistics.median(by[k])) for f in (max, min))
-    return lines + [f"Make two of every three videos {best}, and stop {worst}."]
-
-
-def metrics():
-    path = os.path.join(HERE, "metrics.csv")
-    if not os.path.exists(path):
-        return []
-    with open(path) as f:
-        return list(csv.DictReader(f))
+def plan(backlog, rows, niches, eps, n=3):
+    """The next n videos, following monitor.decide(). An entry without an id means that format needs a new idea."""
+    d = monitor.decide(rows, niches)
+    if d["action"] in ("switch", "scout"):
+        return d, []
+    niche = d["niche"]
+    ideas = [i for i in backlog if i.get("niche", FIRST_NICHE) == niche]
+    seen = monitor.judged(rows, niche)
+    counts = collections.Counter({f: 0 for x in niches if x["id"] == niche for f in x["formats"]})
+    counts.update(e["format"] for e in eps if e.get("niche", FIRST_NICHE) == niche)
+    made, picks = [e["id"] for e in eps], []
+    for slot in range(n):
+        fmt = d["formats"][slot % len(d["formats"])] if "formats" in d else min(counts, key=counts.get)
+        best = next((i for i in rank(ideas, seen, made) if i["format"] == fmt), {"format": fmt})
+        picks.append(best)
+        counts[fmt] += 1
+        made.append(best.get("id"))
+    return d, picks
 
 
 def main(argv):
     cmd, names = (argv or ["status"])[0], argv[1:]
     if cmd == "next":
-        for i in rank(load(os.path.join(HERE, "backlog.json")), metrics(), [e["id"] for e in episodes()],
-                      collections.Counter(e["format"] for e in episodes()))[:5]:
-            print(f"{i['score']:5}  {i['title']}  [{i['format']}]  buyers: {i['buyers']}")
-        return 0
-    if cmd == "verdict":
-        print("\n".join(verdict(metrics())))
+        d, picks = plan(load(os.path.join(HERE, "backlog.json")), monitor.read_csv("metrics.csv"),
+                        monitor.load("niches.json", []), episodes())
+        print(f"{d['action'].upper()} ({d['niche']}): {d['why']}")
+        for i in picks:
+            print(f"  [{i['format']}] " + (f"{i['id']}: {i['title']} (buyers: {i['buyers']})" if "id" in i else "no idea left, write one"))
         return 0
     if cmd not in ("run", "status", "check"):
         print(__doc__)

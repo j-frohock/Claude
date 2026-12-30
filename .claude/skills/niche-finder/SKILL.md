@@ -17,6 +17,9 @@ Otherwise use Playwright, which starts isolated (incognito) sessions: open `http
 - Confirm "faceless" by looking at several thumbnails or videos. Mark it unverified if you could not.
 - Drop re-uploads of other people's clips: they rarely monetise.
 
+## Score
+When `studio/monitor.py` exists, save the channels as a JSON list (`niche`, `title`, `id`, `created`, `videos`, `views`, `top` = biggest video seen) in `studio/scouting/<date>.json` and run `python3 studio/monitor.py scout <file>`. Check the credit cap first with `monitor.py budget`. Add niches that pass to `studio/niches.json` as `backup`.
+
 ## Judge
 - RPM: give a range, its basis and a confidence level. It is an estimate; only a channel's owner sees the real figure. Shorts RPM is far below long-form, so never quote long-form RPM for Shorts.
 - Monetisable: check YouTube's current Partner Programme thresholds and its reused/inauthentic content policy, with links.

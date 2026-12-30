@@ -12,3 +12,5 @@
 - Post Monday, Wednesday and Friday, 5 pm US Eastern. Three videos per format before comparing formats, on views at 7 days, by median.
 - If the listing doesn't sell, cut prices only when at least 100 people opened it. With fewer, the title and images are the problem.
 - Publish YouTube through vidIQ (free, 0 credits). This replaces the earlier plan to upload by hand.
+- vidIQ spending is capped at 50 credits a month in code, as the user approved. No extra vidIQ accounts to get around the free limit.
+- The Sunday task may switch niches by its own rules, but every video still needs the user's approval before posting.
